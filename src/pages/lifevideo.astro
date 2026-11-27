@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LifeVideoView from '../components/views/LifeVideoView';
+import { loadLifeVideos } from '../utils/csv';
+import { getShellProps } from '../utils/nav';
+
+const years = loadLifeVideos();
+---
+
+<BaseLayout
+  title="404 - 人生に影響を与えた作品"
+  description="404_YD - 人生に影響を与えた作品"
+>
+  <LifeVideoView
+    client:load
+    {...getShellProps(Astro.url.pathname)}
+    years={years}
+  />
+</BaseLayout>

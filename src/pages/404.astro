@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NotFoundView from '../components/views/NotFoundView';
+import { getShellProps } from '../utils/nav';
+---
+
+<BaseLayout title="404 - Page Not Found">
+  <NotFoundView
+    client:load
+    {...getShellProps(Astro.url.pathname)}
+  />
+</BaseLayout>

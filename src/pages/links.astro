@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LinksView, { type ResolvedLinkCategory } from '../components/views/LinksView';
+import linkCategories from '../data/links.json';
+import { resolveBrandIcon } from '../utils/icons';
+import { getShellProps } from '../utils/nav';
+
+const resolvedCategories: ResolvedLinkCategory[] = linkCategories.map((group) => ({
+  category: group.category,
+  links: group.links.map((item) => ({
+    name: item.name,
+    url: item.url,
+    note: item.note,
+    iconKey: item.icon,
+    svg: resolveBrandIcon(item.icon),
+  })),
+}));
+---
+
+<BaseLayout
+  title="リンクまとめサイト"
+  description="404_YD Links - リンクまとめサイト"
+>
+  <LinksView
+    client:load
+    {...getShellProps(Astro.url.pathname)}
+    categories={resolvedCategories}
+  />
+</BaseLayout>

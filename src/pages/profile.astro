@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileView from '../components/views/ProfileView';
+import profile from '../data/profile.json';
+import { getShellProps } from '../utils/nav';
+import { withBase } from '../utils/url';
+
+const resolvedProfile = {
+  ...profile,
+  icon: withBase(profile.icon),
+};
+---
+
+<BaseLayout
+  title="404 - プロフィール"
+  description="404_YD のプロフィール・略歴・テーマカラー"
+>
+  <ProfileView
+    client:load
+    {...getShellProps(Astro.url.pathname)}
+    historyHref={withBase('/history/')}
+    profile={resolvedProfile}
+  />
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+import ParticleBackground from '../components/ParticleBackground.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = '404_YD メインサイト' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja" data-mui-color-scheme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('mui-mode');
+        const scheme = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-mui-color-scheme', scheme);
+      })();
+    </script>
+  </head>
+  <body>
+    <ParticleBackground />
+    <slot />
+  </body>
+</html>

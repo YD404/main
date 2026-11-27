@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HistoryView from '../components/views/HistoryView';
+import { loadTimeline } from '../utils/timeline';
+import { getShellProps } from '../utils/nav';
+
+const years = await loadTimeline();
+---
+
+<BaseLayout
+  title="活動年表"
+  description="404_YD の活動年表・ログ"
+>
+  <HistoryView
+    client:load
+    {...getShellProps(Astro.url.pathname)}
+    years={years}
+  />
+</BaseLayout>

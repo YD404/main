@@ -1,0 +1,100 @@
+<div
+  id="tsparticles"
+  aria-hidden="true"
+  style="position: fixed; inset: 0; z-index: -1; pointer-events: none;"
+></div>
+
+<script>
+  import { tsParticles } from '@tsparticles/engine';
+  import { loadSlim } from '@tsparticles/slim';
+
+  const getVisualConfig = () => {
+    const scheme = document.documentElement.getAttribute('data-mui-color-scheme');
+    const isLight = scheme === 'light';
+    return isLight
+      ? {
+          particleColor: '#1e0955',
+          particleOpacity: 0.8,
+          particleSize: { min: 1.5, max: 3.0 },
+          linkColor: '#7a5cc7',
+          linkOpacity: 0.45,
+          linkWidth: 0.9,
+          grabLinkOpacity: 0.65,
+        }
+      : {
+          particleColor: '#e2daf8',
+          particleOpacity: 0.55,
+          particleSize: { min: 0.8, max: 2 },
+          linkColor: '#b7a2ee',
+          linkOpacity: 0.35,
+          linkWidth: 0.7,
+          grabLinkOpacity: 0.55,
+        };
+  };
+
+  let initialized = false;
+
+  async function renderParticles() {
+    if (!initialized) {
+      await loadSlim(tsParticles);
+      initialized = true;
+    }
+
+    const cfg = getVisualConfig();
+
+    await tsParticles.load({
+      id: 'tsparticles',
+      options: {
+        fullScreen: { enable: false },
+        fpsLimit: 60,
+        detectRetina: true,
+        particles: {
+          number: {
+            value: 65,
+            density: { enable: true, width: 1280, height: 800 },
+          },
+          color: { value: cfg.particleColor },
+          opacity: { value: cfg.particleOpacity },
+          size: { value: cfg.particleSize },
+          links: {
+            enable: true,
+            distance: 130,
+            color: cfg.linkColor,
+            opacity: cfg.linkOpacity,
+            width: cfg.linkWidth,
+          },
+          move: {
+            enable: true,
+            speed: 0.5,
+            direction: 'none',
+            outModes: { default: 'bounce' },
+          },
+        },
+        interactivity: {
+          events: {
+            onHover: { enable: true, mode: 'grab' },
+            resize: { enable: true },
+          },
+          modes: {
+            grab: {
+              distance: 140,
+              links: { opacity: cfg.grabLinkOpacity },
+            },
+          },
+        },
+      },
+    });
+  }
+
+  renderParticles();
+
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.attributeName === 'data-mui-color-scheme') {
+        renderParticles();
+        break;
+      }
+    }
+  });
+  observer.observe(document.documentElement, { attributes: true });
+</script>

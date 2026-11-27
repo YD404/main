@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeView from '../components/views/HomeView';
+import { getShellProps, getSitemapItems } from '../utils/nav';
+---
+
+<BaseLayout title="404_YD メインサイト">
+  <HomeView
+    client:load
+    {...getShellProps(Astro.url.pathname)}
+    sitemap={getSitemapItems()}
+  />
+</BaseLayout>
