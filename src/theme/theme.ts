@@ -1,6 +1,7 @@
 import { createTheme } from '@mui/material/styles';
 
-export const MONO_FONT_FAMILY = '"Roboto Mono", monospace';
+// 画面フォントは Noto Sans JP（ゴシック体）に統一する
+export const MONO_FONT_FAMILY = '"Noto Sans JP", sans-serif';
 
 // プロフィールのテーマカラー (#e2daf8, #b7a2ee, #1e0955) をベースとした配色。
 // 一番下の背景色 (background.default) は従来のモノトーン (#121212 / #f5f5f5) を維持する。
@@ -69,7 +70,7 @@ export const siteTheme = createTheme({
     },
   },
   typography: {
-    fontFamily: '"Noto Sans JP", "Roboto", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Noto Sans JP", sans-serif',
     h4: { fontWeight: 600 },
     h5: { fontWeight: 600 },
     h6: { fontWeight: 600 },
