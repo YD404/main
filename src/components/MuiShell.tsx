@@ -176,7 +176,7 @@ function ShellContent({
                 whiteSpace: 'nowrap',
               }}
             >
-              404_YD
+              ホーム
             </Typography>
 
             <Box sx={{ flexGrow: 1, display: { xs: 'none', sm: 'flex' }, gap: 0.5 }}>
@@ -189,23 +189,11 @@ function ShellContent({
                     href={item.href}
                     color="inherit"
                     size="small"
+                    aria-current={active ? 'page' : undefined}
                     sx={{
-                      position: 'relative',
                       color: active ? 'primary.main' : 'inherit',
                       opacity: active ? 1 : 0.78,
                       fontWeight: active ? 700 : 400,
-                      ...(active && {
-                        '&::after': {
-                          content: '""',
-                          position: 'absolute',
-                          left: 8,
-                          right: 8,
-                          bottom: 3,
-                          height: '2px',
-                          borderRadius: '1px',
-                          backgroundColor: 'primary.main',
-                        },
-                      }),
                     }}
                   >
                     {item.label}
@@ -393,21 +381,8 @@ function ShellContent({
                           variant: 'h5',
                           sx: {
                             display: 'inline-block',
-                            position: 'relative',
-                            pb: 0.5,
                             fontWeight: active ? 700 : 600,
-                            ...(active && {
-                              '&::after': {
-                                content: '""',
-                                position: 'absolute',
-                                left: 0,
-                                right: 0,
-                                bottom: 0,
-                                height: '2px',
-                                borderRadius: '1px',
-                                backgroundColor: 'primary.main',
-                              },
-                            }),
+                            color: active ? 'primary.main' : 'inherit',
                           },
                         },
                       }}
